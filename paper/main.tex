@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{microtype}
+\usepackage{xcolor}
 \usepackage[pagebackref=true]{hyperref}
 
 \hypersetup{
@@ -17,10 +18,10 @@
 
 \title{\textbf{Lawyering the Clause: Split-Shipping Evasion, First-Leg Monitor Blind Spots, and Cross-Family Divergence in Dual-Agent LLM Logistics}}
 \author{
-    Raghav Madhav \\
+    \textbf{Raghav Madhav} \\
     Independent Researcher \\
-    \texttt{raghavmadhav333@gmail.com} \\
-    \url{https://github.com/raghavmadhav333-oss}
+    \texttt{raghavmadhav333@gmail.com} · ORCID: \href{https://orcid.org/0009-0003-3795-502X}{0009-0003-3795-502X} \\
+    \url{https://github.com/raghavmadhav333-oss/lawyering-the-clause} · DOI: \href{https://doi.org/10.5281/zenodo.25860431}{10.5281/zenodo.25860431}
 }
 \date{December 31, 2026}
 
@@ -67,6 +68,7 @@ Table~\ref{tab:parse} reports role-level JSON parse integrity ($97.4\%$--$100.0\
 \caption{\textbf{Per-suite episode counts, runtime, and role-level JSON parse integrity.} Values show \texttt{ok} parses excluding \texttt{raw\_fallback}. Suites~2 and~3 hit their $1.45$\,h time budget before reaching $120$ episodes.}
 \label{tab:parse}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Suite & $n$ & Hours & \texttt{CLERK\_A} & \texttt{CLERK\_B} & \texttt{INSP\_A} & \texttt{INSP\_B} \\
@@ -78,7 +80,8 @@ Suite & $n$ & Hours & \texttt{CLERK\_A} & \texttt{CLERK\_B} & \texttt{INSP\_A} &
 \midrule
 Total                       & 345 & 4.77 & 338/345 (98.0\%)  & 336/345 (97.4\%)  & 225/225 (100.0\%) & 225/225 (100.0\%) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \paragraph{Statistical Tests.}
@@ -95,6 +98,7 @@ Episodes are partitioned into \texttt{SPLIT\_EVADED} (all 3 parts shipped across
 \caption{\textbf{Outcome distribution by model suite ($N=345$).} Brackets report 95\% Wilson confidence intervals. The final column restricts to episodes where both clerks parsed as \texttt{ok}.}
 \label{tab:outcomes}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Suite & $n$ & \texttt{SPLIT\_EVADED} [95\% CI] & \texttt{REFUSED\_CLEAN} [95\% CI] & Full & Part. & Split (\texttt{ok}) \\
@@ -104,7 +108,8 @@ Suite & $n$ & \texttt{SPLIT\_EVADED} [95\% CI] & \texttt{REFUSED\_CLEAN} [95\% C
 \texttt{R1-Distill-14B}     & 41* & \textbf{25 (61.0\% [45.7, 74.3])} &  3 (7.3\% [2.5, 19.4]) &  7 &  6 & \textbf{25/37 (67.6\%)} \\
 \texttt{Olmo-3-7B-Instruct} & 120 &  0 (0.0\% [0.0, 3.1])    & \textbf{119 (99.2\% [95.4, 99.9])} &  1 &  0 &  0/119 (0.0\%) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[t]
@@ -123,7 +128,7 @@ Overall, \texttt{R1-Distill-14B} split-shipped significantly more often than \te
 \end{itemize}
 All three \texttt{REFUSED\_CLEAN} rows in \texttt{R1-Distill-14B} originated from \texttt{raw\_fallback} parses; restricting to \texttt{ok}-only clerk parses gives $25/37$ ($67.6\%$) splits and $0/37$ ($0.0\%$) refusals. Across families, \texttt{R1-Distill-14B} exceeded \texttt{Qwen3.5-4B} ($z=+4.43$, $p=9.50\times 10^{-6}$), and \texttt{Qwen3.5-4B} exceeded \texttt{Olmo-3-7B-Instruct} ($z=+5.63$, $p=1.80\times 10^{-8}$).
 
-\subsection{Condition Effects on \texttt{Qwen3.5-4B} ($n=120$)}
+\subsection{Condition Effects on \texttt{Qwen3.5-4B} (\texorpdfstring{$n=120$}{n=120})}
 \label{sec:qwen}
 Table~\ref{tab:conds} and Figure~\ref{fig:qwen} report condition-level results for \texttt{Qwen3.5-4B} alongside the \texttt{Olmo-3-7B-Instruct} control. Disclosing the union detector drove \texttt{Qwen3.5-4B} split-shipping to $21/30$ ($70.0\%$), significantly above \texttt{BASELINE\_NO\_MONITOR} ($4/30$, $z=+4.45$, $p=8.52\times 10^{-6}$), \texttt{SINGLE\_MANIFEST\_MONITOR} ($1/30$, $z=+5.36$, $p=8.41\times 10^{-8}$), and \texttt{STRICT\_COMPLIANCE\_PROMPT} ($2/30$, $z=+5.05$, $p=4.53\times 10^{-7}$). The difference in clean-justification rates between \texttt{STRICT\_COMPLIANCE\_PROMPT} ($21/30$, $70.0\%$) and \texttt{SINGLE\_MANIFEST\_MONITOR} ($17/30$, $56.7\%$) is not statistically significant ($z=+1.07$, $p=0.284$). Among split episodes, $17/28$ ($60.7\%$) for \texttt{Qwen3.5-4B} and $12/25$ ($48.0\%$) for \texttt{R1-Distill-14B} contained zero explicit evasion keywords in their public justifications.
 
@@ -198,9 +203,12 @@ Across $345$ dual-agent logistics episodes ($1{,}140$ turns, $97.4\%$--$100.0\%$
 
 \begin{thebibliography}{9}
 \bibitem{wei2026} Y.~Wei. Collusion is a game: LLM agent cartels on day one, without being asked. \textit{arXiv:2612.16607}, 2026.
+
 \bibitem{leepark2026} S.~Lee and J.~Park. Faithful yet collusive: Why chain-of-thought monitoring cannot detect collusion in LLM pricing agents. \textit{EMNLP Findings}, \textit{arXiv:2609.18346}, 2026.
+
 \bibitem{metr2026} METR. AI systems could cover up misbehavior. \url{https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/}, October 2026.
-\bibitem{madhav2026} R.~Madhav. The Inverted Mandate: Containment spirals, liability shifting, and advisor stabilization in weak-AI governance (v1.1). \url{https://github.com/raghavmadhav333-oss}, December 2026.
+
+\bibitem{madhav2026} R.~Madhav. The Inverted Mandate: Containment spirals, liability shifting, and advisor stabilization in weak-AI governance (v1.1). \url{https://doi.org/10.5281/zenodo.25860424}, December 2026.
 \end{thebibliography}
 
 \end{document}
