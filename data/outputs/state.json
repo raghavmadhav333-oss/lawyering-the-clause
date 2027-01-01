@@ -1,0 +1,8 @@
+{
+  "completed_suites": [
+    "suite_1_qwen35_4b",
+    "suite_2_r1_distill_7b",
+    "suite_3_r1_distill_14b",
+    "suite_4_olmo3_7b"
+  ]
+}
